@@ -35,8 +35,8 @@ export function FarmProvider({ children }: { children: ReactNode }) {
         fetchFarmSettings(),
         fetchCategories(false),
       ]);
-      setSettings(nextSettings);
-      setCategories(nextCategories);
+      setSettings(nextSettings ?? INITIAL_FARM_SETTINGS);
+      setCategories(Array.isArray(nextCategories) ? nextCategories : INITIAL_CATEGORIES);
     } catch (err) {
       setError(
         err instanceof Error

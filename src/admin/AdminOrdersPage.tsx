@@ -29,7 +29,7 @@ export function AdminOrdersPage() {
     setError(null);
     try {
       const list = await fetchOrdersAdmin();
-      setOrders(list);
+      setOrders(Array.isArray(list) ? list : []);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Erreur de chargement.');
     } finally {

@@ -135,7 +135,7 @@ export function AdminDashboardPage() {
           </Link>
         </div>
 
-        {!loading && (!stats || stats.recentOrders.length === 0) ? (
+        {!loading && (!stats || (stats.recentOrders ?? []).length === 0) ? (
           <div className="p-8 text-center text-sm text-[#525E56]">
             Aucune demande de commande enregistrée pour le moment.
           </div>
@@ -152,7 +152,7 @@ export function AdminDashboardPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#E1E5E0]">
-                {stats?.recentOrders.map((order) => (
+                {(stats?.recentOrders ?? []).map((order) => (
                   <tr key={order.id} className="hover:bg-[#F6F7F5]/60">
                     <td className="px-5 py-3 font-medium tabular-nums text-[#163827] whitespace-nowrap">
                       {order.order_reference}
