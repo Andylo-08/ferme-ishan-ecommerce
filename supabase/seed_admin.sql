@@ -1,0 +1,21 @@
+-- =============================================================================
+-- FERME ISHAN — Ajout du premier compte administrateur (modèle)
+-- ÉTAPES :
+-- 1. Dans Supabase Dashboard > Authentication > Users > Add user
+--    Créez votre compte propriétaire avec votre e-mail et un mot de passe fort.
+-- 2. Copiez l'UUID généré pour cet utilisateur.
+-- 3. Remplacez les valeurs ci-dessous puis exécutez la requête dans SQL Editor.
+-- =============================================================================
+
+-- EXEMPLE (décommentez et adaptez avant d'exécuter) :
+-- INSERT INTO public.admin_profiles (id, email, full_name, role, is_active)
+-- VALUES (
+--   '00000000-0000-0000-0000-000000000000',
+--   'votre-email@exemple.com',
+--   'Propriétaire FERME ISHAN',
+--   'owner',
+--   TRUE
+-- )
+-- ON CONFLICT (id) DO UPDATE SET
+--   role = 'owner',
+--   is_active = TRUE;
