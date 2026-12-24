@@ -674,7 +674,7 @@ export async function fetchOrdersAdmin(): Promise<Order[]> {
     throw new Error(`Impossible de charger les demandes de commande : ${error.message}`);
   }
 
-  return (data ?? []) as Order[];
+  return ((data ?? []) as Order[]).map((o) => ({ ...o, items: o.items ?? [] }));
 }
 
 export async function updateOrderStatus(orderId: string, status: OrderStatus): Promise<void> {
@@ -742,6 +742,9 @@ export async function fetchDashboardStats() {
     totalCategories,
     totalOrders,
     pendingOrders,
-    recentOrders: (recentOrdersRes.data ?? []) as Order[],
+    recentOrders: ((recentOrdersRes.data ?? []) as Order[]).map((o) => ({
+      ...o,
+      items: (o as Order).items ?? [],
+    })),
   };
 }
